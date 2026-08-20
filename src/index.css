@@ -1,1 +1,106 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", "Golos Text", sans-serif;
+  --font-body: "Golos Text", "Segoe UI", Tahoma, sans-serif;
+}
+
+@layer base {
+  body {
+    background: #04060f;
+    color: #e9eef9;
+    font-family: var(--font-body);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---------- motion ---------- */
+
+.fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.panel-enter {
+  animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.985);
+  }
+}
+@media (max-width: 767px) {
+  .panel-enter {
+    animation-name: panel-up;
+  }
+  @keyframes panel-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+}
+
+.bar-grow {
+  animation: bar-grow 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: left center;
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- chrome ---------- */
+
+.kbd {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: #c7d2ee;
+  background: rgba(148, 163, 214, 0.1);
+  border: 1px solid rgba(148, 163, 214, 0.24);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 3px 6px;
+  margin-right: 3px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 214, 0.25) transparent;
+}
+.panel-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 214, 0.22);
+  border-radius: 99px;
+}
